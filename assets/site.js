@@ -59,6 +59,16 @@
     im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true });
   });
 
+  /* project openers: give each image its own proportion so the row shares one height */
+  document.querySelectorAll('.eh-set figure').forEach(function (f) {
+    var m = f.querySelector('img, video'); if (!m) return;
+    var cur = f.style.getPropertyValue('--r');
+    if (cur && cur.indexOf('/') > -1) { var q = cur.split('/'); f.style.setProperty('--r', (parseFloat(q[0]) / parseFloat(q[1])).toFixed(4)); }
+    var set = function () { var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (w && h) f.style.setProperty('--r', (w / h).toFixed(4)); };
+    if (m.tagName === 'VIDEO') { if (m.readyState >= 1) set(); else m.addEventListener('loadedmetadata', set, { once: true }); }
+    else { if (m.complete) set(); else m.addEventListener('load', set, { once: true }); }
+  });
+
   /* scroll reveal */
   var rvs = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce) {

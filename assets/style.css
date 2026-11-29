@@ -1452,3 +1452,16 @@ html:root:not(.x) body .toc a.full-cta.side{margin:18px 0 10px!important;font-si
   .L-b .im img,.L-d .im img,.L-e .im img,.L-c .im img,.L-f .im img{height:auto!important;aspect-ratio:4/3!important}
 }
 .L-f .im img,.L-a .im img{object-position:50% 0}
+/* no boxed panels: sections sit on the page like everything else */
+html body .panel,html body .panel.dark{background:none!important;color:inherit!important;padding:0!important;border-radius:0!important}
+.panel .txt,.panel .sub{color:inherit}
+/* project openers: every image in the row shares one height, and the row fills the width exactly */
+@media (min-width:761px){
+  .eh-set{display:flex!important;gap:12px!important;align-items:flex-start!important}
+  .eh-set figure{flex:var(--r,1) 1 0!important;min-width:0}
+  .eh-set figure img,.eh-set figure video{width:100%!important;height:auto!important;aspect-ratio:var(--r,auto);object-fit:cover}
+}
+@media (max-width:760px){
+  .eh-set figure{flex:0 0 auto!important;height:300px}
+  .eh-set figure img,.eh-set figure video{height:300px!important;width:auto!important;max-width:none;aspect-ratio:var(--r,auto)}
+}
