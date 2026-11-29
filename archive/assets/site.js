@@ -227,8 +227,17 @@
     });
   });
 
+  /* the opening images open in the viewer too */
+  document.querySelectorAll('.eh-set figure, .eh-media .ehm').forEach(function (f) {
+    var im = f.querySelector('img'); if (!im || f.querySelector('video')) return;
+    f.setAttribute('data-full', im.getAttribute('src')); f.setAttribute('data-title', im.getAttribute('alt') || '');
+    f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'View larger' + (im.alt ? ': ' + im.alt : ''));
+    f.classList.add('zoomable');
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
+  });
+
   /* lightbox: every .ph on the page, in order */
-  var phs = Array.prototype.slice.call(document.querySelectorAll('.ph[data-full]'));
+  var phs = Array.prototype.slice.call(document.querySelectorAll('.ph[data-full], .zoomable[data-full]'));
   var lb = document.querySelector('.lb');
   if (lb && phs.length) {
     var img = lb.querySelector('.lb-mid img'), t = lb.querySelector('.lb-cap b'), n = lb.querySelector('.lb-cap p'), pos = lb.querySelector('.lb-pos');

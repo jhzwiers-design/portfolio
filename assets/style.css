@@ -1465,3 +1465,5 @@ html body .panel,html body .panel.dark{background:none!important;color:inherit!i
   .eh-set figure{flex:0 0 auto!important;height:300px}
   .eh-set figure img,.eh-set figure video{height:300px!important;width:auto!important;max-width:none;aspect-ratio:var(--r,auto)}
 }
+.zoomable{cursor:zoom-in}
+.zoomable img{transition:opacity .25s var(--e-out)}.zoomable:hover img{opacity:.88}
