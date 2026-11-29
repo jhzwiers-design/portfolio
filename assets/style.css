@@ -1467,3 +1467,33 @@ html body .panel,html body .panel.dark{background:none!important;color:inherit!i
 }
 .zoomable{cursor:zoom-in}
 .zoomable img{transition:opacity .25s var(--e-out)}.zoomable:hover img{opacity:.88}
+/* contact links: plain rows on a rule, readable in both modes; hover underlines the name and nudges the arrow */
+html:root .clinks a,html:root[data-theme=dark] .clinks a,html:root .clinks a:hover,html:root[data-theme=dark] .clinks a:hover{background:none!important;color:var(--ink)!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+html:root .clinks a small,html:root .clinks a:hover small,html:root[data-theme=dark] .clinks a small,html:root[data-theme=dark] .clinks a:hover small{color:var(--muted)!important}
+html:root .clinks a b,html:root[data-theme=dark] .clinks a b,html:root .clinks a:hover b,html:root[data-theme=dark] .clinks a:hover b,html:root .clinks a span,html:root[data-theme=dark] .clinks a:hover span{color:var(--ink)!important}
+.clinks a b{width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--e-out)}
+.clinks a:hover b,.clinks a:focus-visible b{background-size:100% 1.5px}
+html:root .clinks a:hover{border-top-color:var(--ink)!important}
+.copy-btn{border-radius:0!important}
+html:root .copy-btn:hover,html:root .copy-btn.done{background:var(--ink)!important;color:var(--cream)!important;border-color:var(--ink)!important}
+html:root:not([data-theme=dark]) body .clinks a:hover small,html:root:not([data-theme=x]) body .clinks a small{color:var(--muted)!important}
+/* about: no panel behind the AI note; tools readable at a glance */
+html:root body .honest,html:root[data-theme=dark] body .honest{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:24px 0 0!important}
+html:root body .tools .pill{font:500 14px/1.5 ArchivoV,Helvetica,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--body)!important;margin-right:0!important}
+.tools{gap:4px 14px!important}
+.tg h4,.tg .kicker{color:var(--muted)!important}
+/* older-style opening (Sneaux): same editorial treatment as every other project page */
+.hero-case .hero-band{background:none!important;color:var(--ink)!important;padding:clamp(28px,4vw,56px) 0 0!important;box-shadow:none!important;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--g);align-items:start}
+.hero-case .hero-band .shape{display:none}
+.hero-case .hero-band h1,.hero-case .hero-band h1 *{color:var(--ink)!important}
+.hero-case .hero-band h1{font-weight:850;font-stretch:125%;letter-spacing:-.05em;line-height:.92;font-size:clamp(36px,5vw,84px);margin-top:18px}
+.hero-case .hero-band .client{color:var(--muted)!important;font:var(--t-meta)!important;letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
+.hero-case .hero-band .tags .pill,.hero-case .hero-band .code{color:var(--muted)!important;background:none!important}
+.hero-case .hero-band .ver-switch a{color:var(--ink)!important}
+.hero-case .hero-band .decision,.hero-case .hero-band .decision *{color:var(--ink)!important;border-color:var(--line)!important}
+.hero-case .hero-band .decision b{color:var(--accent)!important}
+.hero-case .hero-band img,.hero-case .hero-band video,.hero-case .hero-band .hero-img{box-shadow:none!important;filter:none!important}
+.hero-case .hero-band *{text-shadow:none!important}
+@media (max-width:760px){.hero-case .hero-band{grid-template-columns:1fr}.hero-case .hero-band h1{font-size:clamp(30px,9vw,52px)}}
+.wrap.hero-case{padding-left:var(--gut)!important;padding-right:var(--gut)!important;max-width:var(--max);margin-left:auto;margin-right:auto;box-sizing:border-box}
+.hero-case .hero-band .tags{gap:4px 14px!important}
