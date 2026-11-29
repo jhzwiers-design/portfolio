@@ -1019,7 +1019,7 @@ a.ser:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
 /* tap version of the logo break-apart (phones) */
 .brand.pop .mk .mk-all{opacity:0;transition:opacity 0s}
 .brand.pop .mk .mk-parts{opacity:1;transition:opacity 0s}
-.brand.pop .mk-c{transform:translate(-24px,-24px) rotate(-10deg)}
+.brand.pop .mk-c{transform:translate(-14px,14px) rotate(-12deg)}
 .brand.pop .mk-s{transform:rotate(10deg) scale(.9)}
 .brand.pop .mk-t{transform:translate(26px,26px) rotate(-8deg)}
 .brand.pop-now .mk .mk-parts>*{transition:none!important}
@@ -1042,3 +1042,111 @@ a.ser:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
 .cw-stack{display:grid;gap:28px;margin-top:8px}
 .cw-motion{max-width:520px;margin:0 auto;width:100%}
 .cw-stack .play{margin-top:0}
+
+/* ---- logo mark, layout 3 motion ----
+   hover / focus / tap: the three shapes break apart (circle out left, triangle up and out, square drops), then snap back.
+   first visit: the shapes start scattered and come together into the mark. Reduced motion: no movement. */
+.brand:hover .mk-c,.brand:focus-visible .mk-c,.brand.pop .mk-c{transform:translate(-14px,14px) rotate(-12deg)}
+.brand:hover .mk-s,.brand:focus-visible .mk-s,.brand.pop .mk-s{transform:rotate(-8deg) scale(.92)}
+.brand:hover .mk-t,.brand:focus-visible .mk-t,.brand.pop .mk-t{transform:translate(14px,-14px) rotate(10deg)}
+.brand.intro .mk .mk-all{opacity:0;transition:none}
+.brand.intro .mk .mk-parts{opacity:1;transition:none}
+.brand.intro .mk-c{animation:mkC .6s cubic-bezier(.34,1.25,.64,1) both}
+.brand.intro .mk-s{animation:mkS .6s cubic-bezier(.34,1.25,.64,1) both}
+.brand.intro .mk-t{animation:mkT .6s cubic-bezier(.34,1.25,.64,1) .06s both}
+@keyframes mkC{0%{transform:translate(-40px,40px) scale(.4);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes mkS{0%{transform:scale(.2) rotate(-45deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes mkT{0%{transform:translate(40px,-40px) rotate(30deg) scale(.4);opacity:0}60%{opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.brand.intro .mk-c,.brand.intro .mk-s,.brand.intro .mk-t{animation:none}.brand:hover .mk-c,.brand:hover .mk-s,.brand:hover .mk-t,.brand.pop .mk-c,.brand.pop .mk-s,.brand.pop .mk-t{transform:none!important}}
+
+/* ===== motion system =====
+   one family of easings and three tiers. primary: page to page. secondary: cards, reveals, heroes.
+   tertiary: links, buttons, nav. the logo's three shapes carry the signature moments (first visit, arriving
+   from the nav, hover, tap). no bounce, no idle loops, nothing that holds content back. */
+:root{--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.65,0,.35,1);--ease:var(--e-out)}
+
+/* primary: cross-document view transition. the header holds still, the old page fades out fast,
+   the new one fades up 6px. ~350ms total, content is live the whole time */
+@view-transition{navigation:auto;types:page}
+.hdr{view-transition-name:hdr}
+::view-transition-group(hdr),::view-transition-old(hdr),::view-transition-new(hdr){animation-duration:.9s}
+html:active-view-transition-type(page)::view-transition-old(root){animation:vt-out .15s var(--e-io) both}
+html:active-view-transition-type(page)::view-transition-new(root){animation:vt-in .36s var(--e-out) both}
+html:active-view-transition-type(page)::view-transition-group(hdr){animation:none}
+html:active-view-transition-type(page)::view-transition-old(hdr){display:none}
+html:active-view-transition-type(page)::view-transition-new(hdr){animation:none}
+html:active-view-transition-type(page)::view-transition-group(navline){animation-duration:.42s;animation-timing-function:var(--e-out)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+
+/* secondary: heroes and reveals, shorter and without the tilt; headings first, then the rest */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.w>span{animation-duration:.62s}
+.hero-img,.me{animation-duration:.7s!important;animation-delay:.12s!important}
+.hp{animation-duration:.7s!important;animation-delay:calc(.1s + var(--i,0)*.06s)!important}
+.hero-band .tags,.hero-cine .tags,.hero-wall .tags,.status{animation-duration:.45s!important}
+.hero-band .client,.hero-cine .client,.hero-wall .client{animation-duration:.45s!important;animation-delay:.1s!important}
+.skills{animation-duration:.45s!important;animation-delay:.2s!important}
+.rv{transform:translateY(10px);transition:opacity .55s var(--e-out),transform .55s var(--e-out)}
+.card.in{animation-duration:.45s}
+img.ld{opacity:0}
+img.ldd{transition:opacity .4s var(--e-out)}
+
+/* secondary: project cards. image eases up a touch, the arrow leans in, a press settles it */
+.card .band img{transition:transform .6s var(--e-out),box-shadow .6s var(--e-out)}
+.card .go{transition:transform .35s var(--e-out),background .25s,color .25s}
+.card:hover .go,.card:focus-visible .go{transform:translateX(3px)}
+.card:active .band img{transform:scale(.99);transition-duration:.12s}
+
+/* tertiary: nav. a 2px line marks the page; on hover it draws in from the left at low strength.
+   between pages the line itself slides to the new link (named view transition) */
+.seg a{position:relative;transition:color .25s var(--e-out)}
+.seg a.on{box-shadow:none}
+.seg a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;opacity:.35;transition:transform .35s var(--e-out),opacity .25s}
+.seg a:hover::after{transform:scaleX(1);transform-origin:left}
+.seg a.on::after{transform:none;opacity:1;view-transition-name:navline}
+
+/* tertiary: text links. a faint rule at rest, a solid one draws across on hover */
+.soc-go,.mo-go,.dp-go,.back-parent,.sg-go,.more-head p a,.full-link a,main p a:not([class]){
+  text-decoration:none!important;border-bottom:0!important;padding-bottom:1px;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat,linear-gradient(color-mix(in srgb,currentColor 32%,transparent),color-mix(in srgb,currentColor 32%,transparent)) 0 100%/100% 1.5px no-repeat;
+  transition:background-size .4s var(--e-out);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.soc-go:hover,.mo-go:hover,.dp-go:hover,.back-parent:hover,.sg-go:hover,.more-head p a:hover,.full-link a:hover,main p a:not([class]):hover,
+.card:hover .soc-go,.card:hover .dp-go,.card:hover .sg-go,.card:hover .mo-go{background-size:100% 1.5px,100% 1.5px}
+
+/* tertiary: buttons. one press response everywhere, quick in and quick out */
+.btn,.pill,.copy-btn,.filters button,.cbtn,.go,.full-cta,.lbb,.skills a,.clinks a,.vtoggle{transition-timing-function:var(--e-out)}
+.btn:active,.pill:active,.copy-btn:active,.filters button:active,.cbtn:active,.go:active,.full-cta:active,.lbb:active,.skills a:active,.clinks a:active{transform:scale(.97);transition-duration:.08s}
+:focus-visible{transition:outline-offset .2s var(--e-out)}
+
+/* the logo: smooth, no overshoot, no spin. hover/tap breaks the mark along its own diagonal */
+.mk .mk-parts>*{transition:transform .5s var(--e-out)}
+.mk .mk-all{transition:opacity .1s .36s}
+.mk .mk-parts{transition:opacity 0s .46s}
+.brand:hover .mk-c,.brand:focus-visible .mk-c,.brand.pop .mk-c{transform:translate(-12px,12px)}
+.brand:hover .mk-s,.brand:focus-visible .mk-s,.brand.pop .mk-s{transform:scale(.92)}
+.brand:hover .mk-t,.brand:focus-visible .mk-t,.brand.pop .mk-t{transform:translate(12px,-12px)}
+/* first visit: the three shapes gather into the mark */
+.brand.intro .mk-c{animation:mkC .55s var(--e-out) both}
+.brand.intro .mk-s{animation:mkS .55s var(--e-out) both}
+.brand.intro .mk-t{animation:mkT .55s var(--e-out) .05s both}
+@keyframes mkC{0%{transform:translate(-34px,34px) scale(.6);opacity:0}50%{opacity:1}100%{transform:none}}
+@keyframes mkS{0%{transform:scale(.4);opacity:0}50%{opacity:1}100%{transform:none}}
+@keyframes mkT{0%{transform:translate(34px,-34px) scale(.6);opacity:0}50%{opacity:1}100%{transform:none}}
+/* arriving from the nav: a small settle, the page-change signature */
+.brand.arrive .mk .mk-all{opacity:0;transition:none}
+.brand.arrive .mk .mk-parts{opacity:1;transition:none}
+.brand.arrive .mk-c{animation:mkAc .42s var(--e-out) both}
+.brand.arrive .mk-s{animation:mkAs .42s var(--e-out) both}
+.brand.arrive .mk-t{animation:mkAt .42s var(--e-out) both}
+@keyframes mkAc{from{transform:translate(-7px,7px)}}
+@keyframes mkAs{from{transform:scale(.94)}}
+@keyframes mkAt{from{transform:translate(7px,-7px)}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .brand.intro .mk-c,.brand.intro .mk-s,.brand.intro .mk-t,.brand.arrive .mk-c,.brand.arrive .mk-s,.brand.arrive .mk-t{animation:none}
+  .brand.arrive .mk .mk-all{opacity:1}.brand.arrive .mk .mk-parts{opacity:0}
+  img.ld{opacity:1}
+  .seg a::after{transition:none}
+}

@@ -6,7 +6,29 @@
   (function () {
     var br = document.querySelector('.brand');
     if (!br) return;
+    /* first visit this session: the mark assembles itself */
+    try {
+      if (!sessionStorage.getItem('mkintro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('mkintro', '1');
+        br.classList.add('intro');
+        setTimeout(function () { br.classList.remove('intro'); }, 640);
+      }
+    } catch (e) {}
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* arriving from a nav link or the logo: the shapes settle once */
+    try {
+      if (sessionStorage.getItem('mkarrive')) {
+        sessionStorage.removeItem('mkarrive');
+        if (!calm && !br.classList.contains('intro')) { br.classList.add('arrive'); setTimeout(function () { br.classList.remove('arrive'); }, 460); }
+      }
+    } catch (e) {}
+    document.querySelectorAll('.brand, .seg a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var h = a.getAttribute('href') || '';
+        if (h.charAt(0) === '#' || (a.href && new URL(a.href).pathname === location.pathname)) return;
+        try { sessionStorage.setItem('mkarrive', '1'); } catch (e) {}
+      });
+    });
     var touch = matchMedia('(hover: none)').matches;
     try {
       if (sessionStorage.getItem('mkpop')) {
@@ -23,11 +45,19 @@
         if (here) { br.classList.remove('pop'); scrollTo({ top: 0, behavior: 'smooth' }); return; }
         try { sessionStorage.setItem('mkpop', '1'); } catch (err) {}
         location.href = url;
-      }, 420);
+      }, 260);
     });
   })();
   document.documentElement.classList.remove('no-js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* images that are still loading fade in when they arrive */
+  if (!reduce) document.querySelectorAll('img[loading="lazy"]').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add('ld', 'ldd');
+    var done = function () { im.classList.remove('ld'); };
+    im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true });
+  });
 
   /* scroll reveal */
   var rvs = document.querySelectorAll('.rv');
