@@ -1431,3 +1431,24 @@ html:root:not(.x) body .toc a.full-cta.side{margin:18px 0 10px!important;font-si
 .home-hero.eh{padding-bottom:0!important;margin-bottom:0!important}
 .work-head{margin-top:0!important;padding-top:0!important}
 @media (max-width:760px){#work{padding-top:18px!important}.filters button{min-height:36px}}
+/* tidy: no staggered offsets. each row shares one image height, so tops, bottoms and captions line up across the row */
+.L-a,.L-b,.L-c,.L-d,.L-e,.L-f{margin-top:0!important}
+.L-a{grid-column:1/9!important}.L-b{grid-column:9/13!important}
+.L-c{grid-column:1/8!important}.L-d{grid-column:8/13!important}
+.L-e{grid-column:1/6!important}.L-f{grid-column:6/13!important}
+.L-a .im img,.L-b .im img{height:clamp(220px,27vw,470px)!important;width:100%;object-fit:cover;aspect-ratio:auto!important}
+.L-c .im img,.L-d .im img{height:clamp(240px,30vw,520px)!important;width:100%;object-fit:cover;aspect-ratio:auto!important}
+.L-e .im img,.L-f .im img{height:clamp(220px,27vw,470px)!important;width:100%;object-fit:cover;aspect-ratio:auto!important}
+.L-a .im{gap:var(--g)!important}
+/* the caption: title, one line, then type and year side by side */
+.card .meta{gap:0!important;max-width:none!important;justify-content:flex-start}
+.card .meta .y,.index .meta .y{margin-left:14px!important;padding-left:14px!important;border-left:1px solid var(--line)}
+.card .cc{margin-right:8px!important}
+.card .cap{gap:8px!important;margin-top:16px!important}
+@media (max-width:760px){
+  .L-b,.L-d,.L-e{width:auto!important;justify-self:stretch!important}
+  .L-a .im{gap:6px!important}
+  .L-a .im img{height:auto!important;aspect-ratio:3/4!important}
+  .L-b .im img,.L-d .im img,.L-e .im img,.L-c .im img,.L-f .im img{height:auto!important;aspect-ratio:4/3!important}
+}
+.L-f .im img,.L-a .im img{object-position:50% 0}
