@@ -974,7 +974,6 @@ a.ser:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
 :root:not([data-theme=dark]){--red-text:#B8300B}
 :root:not([data-theme=dark]) .full-cta,:root:not([data-theme=dark]) .toc a.full-cta.side,:root:not([data-theme=dark]) .toc a.full-cta.side:hover{background:#111!important;color:#F3F2EE!important;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 :root:not([data-theme=dark]) .full-cta .arw{color:#FF4A1C}
-:root:not([data-theme=dark]) .full-cta:hover{background:#2B2927!important}
 :root:not([data-theme=dark]) .kicker[style*="--red"],:root:not([data-theme=dark]) .clinks small,:root:not([data-theme=dark]) .ser.here small,:root:not([data-theme=dark]) .todo{color:var(--red-text)!important}
 :root:not([data-theme=dark]) .ftr a:hover,:root:not([data-theme=dark]) .mail a:hover,:root:not([data-theme=dark]) .cta:hover span,:root:not([data-theme=dark]) .card:hover h3{color:var(--red-text)}
 :root:not([data-theme=dark]) .hero-band .full-cta{background:#F3F2EE!important;color:#111!important;box-shadow:none}
@@ -1533,3 +1532,6 @@ html body .play{display:grid;gap:16px}
   body:has(.ver-switch a.on[href$="-short.html"]) #cut p:not(:first-of-type){display:none!important}
   body:has(.ver-switch a.on[href$="-short.html"]) #outcome blockquote,body:has(.ver-switch a.on[href$="-short.html"]) #outcome .bq{display:none!important}
 }
+/* "Read the full case study": plain text with an underline that retracts on hover, readable in light and dark */
+html:root:not(.x) body a.full-cta{background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat!important;background-size:100% 1.5px!important;background-position:0 100%!important;transition:background-size .3s var(--e-out,ease)}
+html:root:not(.x) body a.full-cta:hover{background-color:transparent!important;background-size:0 1.5px!important;background-position:100% 100%!important;color:var(--ink)!important}
