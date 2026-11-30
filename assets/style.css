@@ -1518,3 +1518,18 @@ html body .play{display:grid;gap:16px}
 @media (max-width:760px){
   body:has(.ver-switch a.on[href$="-short.html"]) #outcome .ph,body:has(.ver-switch a.on[href$="-short.html"]) #outcome figure{aspect-ratio:auto!important;height:auto!important}
 }
+/* phones: short pages are images and headlines first; the longer writing stays on desktop and in the full case study */
+@media (max-width:760px){
+  body:has(.ver-switch a.on[href$="-short.html"]) #numbers{display:none!important}
+  body:has(.ver-switch a.on[href$="-short.html"]) .sec-head .txt ~ .txt,
+  body:has(.ver-switch a.on[href$="-short.html"]) #overview table tr:nth-child(n+4),
+  body:has(.ver-switch a.on[href$="-short.html"]) #overview dl > div:nth-child(n+4),
+  body:has(.ver-switch a.on[href$="-short.html"]) main .cap,
+  body:has(.ver-switch a.on[href$="-short.html"]) main .vcap,
+  body:has(.ver-switch a.on[href$="-short.html"]) .full-band p,
+  body:has(.ver-switch a.on[href$="-short.html"]) .nx2 .t > span:not(.meta),
+  body:has(.ver-switch a.on[href$="-short.html"]) .eh-sub .decision{display:none!important}
+  body:has(.ver-switch a.on[href$="-short.html"]) #outcome p:not(:first-of-type),
+  body:has(.ver-switch a.on[href$="-short.html"]) #cut p:not(:first-of-type){display:none!important}
+  body:has(.ver-switch a.on[href$="-short.html"]) #outcome blockquote,body:has(.ver-switch a.on[href$="-short.html"]) #outcome .bq{display:none!important}
+}
