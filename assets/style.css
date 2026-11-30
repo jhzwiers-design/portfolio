@@ -1497,3 +1497,24 @@ html:root body .tools .pill{font:500 14px/1.5 ArchivoV,Helvetica,sans-serif!impo
 @media (max-width:760px){.hero-case .hero-band{grid-template-columns:1fr}.hero-case .hero-band h1{font-size:clamp(30px,9vw,52px)}}
 .wrap.hero-case{padding-left:var(--gut)!important;padding-right:var(--gut)!important;max-width:var(--max);margin-left:auto;margin-right:auto;box-sizing:border-box}
 .hero-case .hero-band .tags{gap:4px 14px!important}
+/* short pages on phones: the finished work as a tighter three-up grid */
+@media (max-width:760px){
+  body:has(.ver-switch a.on[href$="-short.html"]) #work .masonry{columns:3!important;column-gap:6px!important}
+  body:has(.ver-switch a.on[href$="-short.html"]) #work .masonry > *{margin-bottom:6px!important}
+}
+/* phones: short pages get straight to the point */
+@media (max-width:760px){
+  body:has(.ver-switch a.on[href$="-short.html"]) .toc{display:none!important}
+  body:has(.ver-switch a.on[href$="-short.html"]) #overview .txt{display:none}
+  body:has(.ver-switch a.on[href$="-short.html"]) #outcome img{max-height:340px;width:auto;max-width:100%;object-fit:contain}
+  .nx2 .im img{aspect-ratio:16/9!important}
+  .filters{gap:6px 14px!important}.filters button{font-size:11px!important;letter-spacing:.06em!important}
+}
+/* the "Try it" link sits on the page now, so its text uses the page colours */
+html body .play .kicker{color:var(--muted)!important}
+html body .play .sub{color:var(--body)!important}
+html body .play .h2{color:var(--ink)!important}
+html body .play{display:grid;gap:16px}
+@media (max-width:760px){
+  body:has(.ver-switch a.on[href$="-short.html"]) #outcome .ph,body:has(.ver-switch a.on[href$="-short.html"]) #outcome figure{aspect-ratio:auto!important;height:auto!important}
+}
