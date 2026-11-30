@@ -1535,3 +1535,16 @@ html body .play{display:grid;gap:16px}
 /* "Read the full case study": plain text with an underline that retracts on hover, readable in light and dark */
 html:root:not(.x) body a.full-cta{background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat!important;background-size:100% 1.5px!important;background-position:0 100%!important;transition:background-size .3s var(--e-out,ease)}
 html:root:not(.x) body a.full-cta:hover{background-color:transparent!important;background-size:0 1.5px!important;background-position:100% 100%!important;color:var(--ink)!important}
+/* DESKTOP FRAME. margins grow with the screen instead of a fixed 1400px box:
+   header edge to edge, the page list pinned at the left edge, the case study centred in the window */
+@media (min-width:1100px){
+  :root{--gut:clamp(28px,4vw,120px);--max:2100px;--col:min(70vw,1760px)}
+  .hdr .wrap{max-width:none}
+  .wrap.case{max-width:none;display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:0 48px}
+  .wrap.case>main{grid-column:2}
+  .wrap.case>.toc{grid-column:1;max-width:220px}
+  .case-eh{max-width:none;display:grid!important;grid-template-columns:minmax(170px,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:0 48px}
+  .case-eh>*{grid-column:2;min-width:0}
+  .case+.wrap{max-width:none;display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:0 48px}
+  .case+.wrap>*{grid-column:2}
+}
