@@ -1558,3 +1558,14 @@ html:root:not(.x) body a.full-cta:hover{background-color:transparent!important;b
 .cols.cv .item span+span{margin-top:2px}
 @media (max-width:1099px){.cols.cv{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}}
 @media (max-width:640px){.cols.cv{grid-template-columns:1fr;gap:36px;padding-top:44px}}
+/* About columns: on scroll, each heading rule draws across, then the entries rise in one by one, column by column */
+.cols.cv.rv{transform:none}
+.cols.cv>div:nth-child(2){--c:1}.cols.cv>div:nth-child(3){--c:2}.cols.cv>div:nth-child(4){--c:3}
+.cols.cv .item:nth-child(3){--i:1}.cols.cv .item:nth-child(4){--i:2}.cols.cv .item:nth-child(5){--i:3}
+.cols.cv h2{position:relative;border-bottom-color:transparent}
+.cols.cv h2::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:1.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--e-out,ease) calc(var(--c,0)*110ms)}
+.cols.cv .item{opacity:0;transform:translateY(10px);transition:opacity .5s var(--e-out,ease),transform .5s var(--e-out,ease);transition-delay:calc(var(--c,0)*110ms + 200ms + var(--i,0)*80ms)}
+.cols.cv.in h2::after{transform:none}
+.cols.cv.in .item{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cols.cv h2::after{transform:none;transition:none}.cols.cv .item{opacity:1;transform:none;transition:none}}
+.cols.cv .item span.nw{display:inline;white-space:nowrap;margin:0;font-size:inherit;color:inherit}
