@@ -1582,3 +1582,9 @@ a.tl::after,.hact a.tl::after{content:""!important;display:inline-block;width:.8
 .w>span{animation:upq .45s var(--ease,ease) both!important;animation-delay:0s!important}
 .w:nth-child(2)>span{animation-delay:.04s!important}.w:nth-child(3)>span{animation-delay:.08s!important}.w:nth-child(n+4)>span{animation-delay:.12s!important}
 @media (prefers-reduced-motion:reduce){.w>span{animation:none!important}}
+/* SHORT PAGES, visual first: hero, the work, one takeaway, then the full case study */
+.vshort .takeaway{margin-top:clamp(48px,7vw,96px);max-width:52rem}
+.vshort .takeaway .kicker{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.vshort .takeaway .txt{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:14px;max-width:44ch}
+.vshort .full-band{margin-top:clamp(48px,7vw,96px)}
+body:has(.vshort) .eh-sub .decision{display:block!important}
