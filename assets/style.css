@@ -1675,3 +1675,5 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 .flinks a.ico svg{display:block;width:22px;height:22px}
 :root.pg-trial section#work.collage{padding-top:clamp(36px,3.5vw,56px)!important}
 .collage .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.card .meta .cc.cc2,.meta .cc2{margin-left:14px;background:#2B4BD1!important}
+:root[data-theme=dark] .card .meta .cc.cc2{background:#93A6FF!important}
