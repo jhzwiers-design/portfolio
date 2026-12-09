@@ -1667,3 +1667,9 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 :root.pg-trial .wrap.case{padding-top:0!important;margin-top:0!important}
 :root.pg-trial .case main>section:first-child{padding-top:var(--sec)!important}
 :root.pg-trial .case main section#work{padding-top:var(--sec)!important}
+/* footer: Résumé in words, then Instagram, LinkedIn and email as icons */
+.flinks{align-items:center}
+.flinks .ico-row{display:inline-flex;align-items:center;gap:16px;margin-left:8px}
+.flinks a.ico{display:inline-flex;color:var(--muted);background:none!important;padding:2px;margin:0;transition:color .2s}
+.flinks a.ico:hover,.flinks a.ico:focus-visible{color:var(--ink)}
+.flinks a.ico svg{display:block;width:22px;height:22px}
