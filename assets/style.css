@@ -1687,3 +1687,12 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 :root.pg-trial:not(.pg-full) .full-band p{display:none!important}
 :root.pg-trial:not(.pg-full) .full-band{align-items:center}
 :root.pg-trial:not(.pg-full) main section:not(#work):not(.takeaway) .sec-head .txt{display:none!important}
+/* phones: opening pictures fit the screen instead of scrolling sideways */
+@media (max-width:700px){
+ :root.pg-trial .eh-set{display:grid!important;overflow:visible!important;margin-left:0!important;margin-right:0!important;padding:0!important;gap:8px!important;align-items:end!important}
+ :root.pg-trial .eh-set.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root.pg-trial .eh-set.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :root.pg-trial .eh-set.n4,:root.pg-trial .eh-set.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root.pg-trial .eh-set figure{flex:none!important;height:auto!important;min-width:0}
+ :root.pg-trial .eh-set figure img,:root.pg-trial .eh-set figure video{width:100%!important;height:auto!important;max-width:100%!important}
+}
