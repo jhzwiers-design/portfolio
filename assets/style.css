@@ -1677,3 +1677,12 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 .collage .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
 .card .meta .cc.cc2,.meta .cc2{margin-left:14px;background:#2B4BD1!important}
 :root[data-theme=dark] .card .meta .cc.cc2{background:#93A6FF!important}
+:root.pg-trial #work .label.chg{margin:clamp(40px,4vw,64px) 0 14px!important}
+#work .label.chg+.grid .cap{display:block!important;font-size:13px;margin-top:10px}
+@media (max-width:700px){.label.chg+.grid .cap{font-size:11.5px;line-height:1.35}}
+.label.chg+.grid .cap b{color:var(--ink);font-weight:600}
+/* short pages: images carry it, one hook (the key decision) */
+:root.pg-trial:not(.pg-full) #work > .pill,:root.pg-trial:not(.pg-full) #work > .sec-head{display:none!important}
+:root.pg-trial:not(.pg-full) .takeaway .txt{display:none!important}
+:root.pg-trial:not(.pg-full) .full-band p{display:none!important}
+:root.pg-trial:not(.pg-full) .full-band{align-items:center}
