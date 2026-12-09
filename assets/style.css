@@ -1620,13 +1620,13 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 /* SHORT vs FULL: the full case study sits on a deeper warm paper, so the two levels feel different.
    Arriving from the other version, the page colour shifts slowly between the two. (trial: Laborde Print Ads) */
 @property --cream{syntax:'<color>';inherits:true;initial-value:#F5F3EF}
-:root.pg-full:not([data-theme=dark]){--cream:#E8E2D7}
-:root.pg-full[data-theme=dark]{--cream:#26231F}
-@media (prefers-color-scheme:dark){:root.pg-full:not([data-theme=light]){--cream:#26231F}}
+:root.pg-full:not([data-theme=dark]){--cream:#D8D2C8;--muted:#57524A;--line:#BDB5A8}
+:root.pg-full[data-theme=dark]{--cream:#2E2A25;--line:#4A453F}
+
 @keyframes pgToFull{from{--cream:#F5F3EF}}
 @keyframes pgToFullD{from{--cream:#1A1A1A}}
-@keyframes pgToShort{from{--cream:#E8E2D7}}
-@keyframes pgToShortD{from{--cream:#26231F}}
+@keyframes pgToShort{from{--cream:#D8D2C8}}
+@keyframes pgToShortD{from{--cream:#2E2A25}}
 :root.pg-arrive.pg-full:not([data-theme=dark]){animation:pgToFull 1.2s ease both}
 :root.pg-arrive.pg-full[data-theme=dark]{animation:pgToFullD 1.2s ease both}
 :root.pg-arrive:not(.pg-full):not([data-theme=dark]){animation:pgToShort 1.2s ease both}
