@@ -572,3 +572,12 @@
   bar.querySelectorAll('.tb-img').forEach(function (i) { i.loading = 'eager'; });
 
 })();
+
+/* short <-> full: remember which version you came from, so the next page can shift its paper colour */
+(function () {
+  var kind = document.documentElement.classList.contains('pg-full') ? 'full' : 'short';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.ver-switch a, a.full-cta, .full-link a');
+    if (a) { try { sessionStorage.setItem('pg-from', kind); } catch (x) {} }
+  });
+})();
