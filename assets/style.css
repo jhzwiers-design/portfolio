@@ -1636,3 +1636,18 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 :root.pg-trial .case-eh h1{font-size:clamp(34px,3.7vw,58px)!important;letter-spacing:-.028em!important;line-height:1.02!important;max-width:20ch!important}
 :root.pg-trial main .h2,:root.pg-trial main h2{font-size:clamp(26px,2.5vw,38px)!important;letter-spacing:-.025em!important;line-height:1.05!important}
 @media (max-width:760px){:root.pg-trial .case-eh h1{font-size:clamp(28px,7.6vw,36px)!important}:root.pg-trial main .h2,:root.pg-trial main h2{font-size:clamp(23px,6.4vw,28px)!important}}
+/* HOME closing band: about on the left, contact on the right, one row on the 12-column grid */
+.about-band{padding:clamp(48px,5vw,80px) 0!important;margin-top:clamp(72px,8vw,120px)!important}
+.band-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:48px;align-items:start}
+.band-grid .about-teaser{grid-column:1/7;margin:0!important}
+.band-grid .connect{grid-column:7/13}
+.band-grid .connect .kicker{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.band-grid .cta2{display:inline-block;font-size:clamp(34px,3.6vw,56px)!important;line-height:1.02!important;letter-spacing:-.03em!important;border:0!important;padding:0!important;margin:0!important;text-decoration:none;color:var(--ink)}
+.band-grid .cta2:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.band-grid .connect .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 0}
+@media (max-width:900px){.band-grid .about-teaser,.band-grid .connect{grid-column:1/-1}.band-grid .cta2{font-size:clamp(30px,8vw,44px)!important}}
+.band-grid .cta2{font-family:ArchivoV,Helvetica,sans-serif!important;font-stretch:125%!important;font-weight:850!important;letter-spacing:-.045em!important;line-height:.95!important;font-size:inherit!important}
+.band-grid .connect{font-size:clamp(28px,3vw,44px)}
+.band-grid .about-teaser h2{font-size:clamp(28px,3vw,44px)!important;margin:0 0 12px!important}
+@media (max-width:900px){.band-grid .connect{font-size:clamp(28px,8vw,40px)}}
+.band-grid .connect .links{font-size:16px;line-height:1.4}
