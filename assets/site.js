@@ -331,13 +331,33 @@
     document.querySelectorAll('[data-grp]').forEach(function (g) { g.classList.toggle('hide', f !== 'all'); });
     if (wh) {
       var b = document.querySelector('.filters button[data-f="' + f + '"]');
-      var label = b ? b.firstChild.textContent : '';
+      var label = b ? (b.querySelector('.fx') && b.firstChild.nodeType !== 3 ? b.querySelector('.fx').textContent : b.firstChild.textContent) : '';
       wh.textContent = f === 'all' ? wh.getAttribute('data-h-all') : label + ': ' + (NW[n] || n).toLowerCase() + (n === 1 ? ' project.' : ' projects.');
     }
+    relabel(f);
     fit(f);
     var first = true;
     cards.forEach(function (c) { c.classList.remove('lead'); });
     cards.forEach(function (c) { if (!c.classList.contains('hide') && c.hasAttribute('data-lead')) { c.classList.add('lead'); } });
+  }
+  /* filtered views: cards whose main category is the filter come first, and every card shows the filtered category,
+     so a Motion view never opens on a card labelled Interactive */
+  var CAT = { typography: ['Typography', '#8A6100'], print: ['Print &amp;&nbsp;editorial', '#2B4BD1'], motion: ['Motion', '#C21F66'], interactive: ['Interactive', '#087553'] };
+  var grid = cards.length ? cards[0].parentNode : null, order = Array.prototype.slice.call(cards), kids = grid ? Array.prototype.slice.call(grid.children) : [];
+  function prim(c) { var m = c.querySelector('.meta'); var t = m ? (m.getAttribute('data-orig-t') || m.textContent).toLowerCase() : ''; for (var k in CAT) { if (t.indexOf(k === 'print' ? 'print' : k) === 0) return k; } return ''; }
+  function relabel(f) {
+    if (!grid) return;
+    order.forEach(function (c) {
+      var m = c.querySelector('.meta'); if (!m) return;
+      if (!m.hasAttribute('data-orig')) { m.setAttribute('data-orig', m.innerHTML); m.setAttribute('data-orig-t', m.textContent); }
+      m.innerHTML = m.getAttribute('data-orig');
+      if (f !== 'all' && CAT[f] && prim(c) !== f) {
+        var y = m.querySelector('.y'); m.innerHTML = '<i class="cc" style="background:' + CAT[f][1] + '"></i>' + CAT[f][0] + (y ? y.outerHTML : '');
+      }
+    });
+    if (f === 'all') { kids.forEach(function (k) { grid.appendChild(k); }); return; }
+    var list = order.slice().sort(function (a, b) { return (prim(a) === f ? 0 : 1) - (prim(b) === f ? 0 : 1) || order.indexOf(a) - order.indexOf(b); });
+    list.forEach(function (c) { grid.appendChild(c); });
   }
   /* filtered views: size the visible cards so every row is full.
      desktop rows hold 2 big cards or 3 small ones; the bigger rows come first.
