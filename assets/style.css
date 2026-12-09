@@ -1651,3 +1651,19 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 .band-grid .about-teaser h2{font-size:clamp(28px,3vw,44px)!important;margin:0 0 12px!important}
 @media (max-width:900px){.band-grid .connect{font-size:clamp(28px,8vw,40px)}}
 .band-grid .connect .links{font-size:16px;line-height:1.4}
+/* TRIAL spacing: one rhythm. ~96px between sections on a laptop, ~28px from a heading to its pictures,
+   nothing stacked on top of that (no extra margins on the takeaway, band or next project) */
+:root.pg-trial{--sec:clamp(56px,6.5vw,104px)}
+:root.pg-trial .case main>section{padding-top:var(--sec)!important;margin-top:0!important}
+:root.pg-trial .case main>section:first-child{padding-top:clamp(40px,4vw,64px)!important}
+:root.pg-trial .case main>section .sec-head{margin:10px 0 28px!important}
+:root.pg-trial .case main .label{margin:0 0 14px!important}
+:root.pg-trial .vshort .takeaway{margin-top:0!important;max-width:none}
+:root.pg-trial .vshort .full-band,:root.pg-trial .case main>.full-band{margin-top:var(--sec)!important}
+:root.pg-trial .nx2{margin-top:var(--sec)!important}
+:root.pg-trial .case-eh+.case,:root.pg-trial .case-eh{margin-bottom:0}
+:root.pg-trial .case main>section.full-band{padding-top:24px!important}
+:root.pg-trial .case-eh{padding-bottom:0!important;margin-bottom:0!important}
+:root.pg-trial .wrap.case{padding-top:0!important;margin-top:0!important}
+:root.pg-trial .case main>section:first-child{padding-top:var(--sec)!important}
+:root.pg-trial .case main section#work{padding-top:var(--sec)!important}
