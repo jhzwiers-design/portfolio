@@ -1696,3 +1696,5 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
  :root.pg-trial .eh-set figure{flex:none!important;height:auto!important;min-width:0}
  :root.pg-trial .eh-set figure img,:root.pg-trial .eh-set figure video{width:100%!important;height:auto!important;max-width:100%!important}
 }
+.work-lead{margin:0 0 var(--g)}
+.work-lead .eh-media{margin:0}
