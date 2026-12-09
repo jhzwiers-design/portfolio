@@ -352,9 +352,11 @@
       if (!m.hasAttribute('data-orig')) { m.setAttribute('data-orig', m.innerHTML); m.setAttribute('data-orig-t', m.textContent); }
       m.innerHTML = m.getAttribute('data-orig');
       if (f !== 'all' && CAT[f] && prim(c) !== f) {
-        var y = m.querySelector('.y'); m.innerHTML = '<i class="cc" style="background:' + CAT[f][1] + '"></i>' + CAT[f][0] + (y ? y.outerHTML : '');
+        var y = m.querySelector('.y'); m.innerHTML = '<i class="cc"></i>' + CAT[f][0] + (y ? y.outerHTML : '');
+        m.querySelector('.cc').style.setProperty('background', CAT[f][1], 'important');
       }
     });
+    grid.classList.toggle('is-filtered', f !== 'all');
     if (f === 'all') { kids.forEach(function (k) { grid.appendChild(k); }); return; }
     var list = order.slice().sort(function (a, b) { return (prim(a) === f ? 0 : 1) - (prim(b) === f ? 0 : 1) || order.indexOf(a) - order.indexOf(b); });
     list.forEach(function (c) { grid.appendChild(c); });

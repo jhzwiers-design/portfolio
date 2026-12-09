@@ -1588,3 +1588,14 @@ a.tl::after,.hact a.tl::after{content:""!important;display:inline-block;width:.8
 .vshort .takeaway .txt{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:14px;max-width:44ch}
 .vshort .full-band{margin-top:clamp(48px,7vw,96px)}
 body:has(.vshort) .eh-sub .decision{display:block!important}
+/* HOME, filtered views: one even grid. Every card the same width and the same 4:3 picture, three to a row,
+   so titles, text and labels line up across each row (two to a row on tablets, one on phones). */
+.cards.is-filtered{grid-template-columns:repeat(12,minmax(0,1fr))!important;row-gap:clamp(48px,5vw,72px)!important;align-items:start!important}
+.cards.is-filtered .card.card{grid-column:span 4!important;margin:0!important;width:auto!important;justify-self:stretch!important}
+.cards.is-filtered .card.card .im{display:block!important;position:relative;aspect-ratio:4/3;height:auto!important;margin:0!important;overflow:hidden;background:var(--paper-2,#ECE8E1)}
+.cards.is-filtered .card.card .im img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
+.cards.is-filtered .card.card .im img:not(:first-child){display:none!important}
+.cards.is-filtered .card.card .cap h3{font-size:clamp(19px,1.6vw,24px)!important}
+.cards.is-filtered .card.card .cap p{display:block!important}
+@media (max-width:1000px){.cards.is-filtered .card.card{grid-column:span 6!important}}
+@media (max-width:640px){.cards.is-filtered .card.card{grid-column:1/-1!important}}
