@@ -585,14 +585,24 @@
 /* coming from the short page's closing button: open the full case study at the top, then glide down to the brief,
    so it is clear this page goes further than the one before */
 (function () {
-  if (location.hash !== '#to-brief') return;
+  var go = location.hash === '#to-brief';
+  try { if (sessionStorage.getItem('pg-to-brief') === '1') { go = true; sessionStorage.removeItem('pg-to-brief'); } } catch (e) {}
+  if (!go || !document.documentElement.classList.contains('pg-full')) return;
   var t = document.getElementById('brief') || document.getElementById('overview');
-  history.replaceState(null, '', location.pathname);
-  window.scrollTo(0, 0);
   if (!t) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash === '#to-brief') history.replaceState(null, '', location.pathname);
+  window.scrollTo(0, 0);
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(function () {
+  function glide() {
     var hdr = document.querySelector('header, .hdr'); var off = hdr ? hdr.getBoundingClientRect().height + 24 : 96;
-    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - off, behavior: reduce ? 'auto' : 'smooth' });
-  }, reduce ? 0 : 900);
+    window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - off), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function start() { setTimeout(glide, reduce ? 0 : 700); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
+/* the short page's closing button marks the trip, so the full page knows to glide down even if the link has no hash */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.full-band a.full-cta');
+  if (a) { try { sessionStorage.setItem('pg-to-brief', '1'); } catch (x) {} }
+});
