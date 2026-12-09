@@ -1686,3 +1686,4 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 :root.pg-trial:not(.pg-full) .takeaway .txt{display:none!important}
 :root.pg-trial:not(.pg-full) .full-band p{display:none!important}
 :root.pg-trial:not(.pg-full) .full-band{align-items:center}
+:root.pg-trial:not(.pg-full) main section:not(#work):not(.takeaway) .sec-head .txt{display:none!important}
