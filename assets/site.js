@@ -581,3 +581,18 @@
     if (a) { try { sessionStorage.setItem('pg-from', kind); } catch (x) {} }
   });
 })();
+
+/* coming from the short page's closing button: open the full case study at the top, then glide down to the brief,
+   so it is clear this page goes further than the one before */
+(function () {
+  if (location.hash !== '#to-brief') return;
+  var t = document.getElementById('brief') || document.getElementById('overview');
+  history.replaceState(null, '', location.pathname);
+  window.scrollTo(0, 0);
+  if (!t) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function () {
+    var hdr = document.querySelector('header, .hdr'); var off = hdr ? hdr.getBoundingClientRect().height + 24 : 96;
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - off, behavior: reduce ? 'auto' : 'smooth' });
+  }, reduce ? 0 : 900);
+})();
