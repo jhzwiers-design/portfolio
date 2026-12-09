@@ -1599,3 +1599,21 @@ body:has(.vshort) .eh-sub .decision{display:block!important}
 .cards.is-filtered .card.card .cap p{display:block!important}
 @media (max-width:1000px){.cards.is-filtered .card.card{grid-column:span 6!important}}
 @media (max-width:640px){.cards.is-filtered .card.card{grid-column:1/-1!important}}
+.card .cap{margin-left:0!important}
+/* grid: captions start on the same line as their picture; About columns sit on the 12-column grid */
+.vcap{margin-left:0!important;margin-right:0!important}
+.cols.cv{column-gap:var(--g)!important}
+/* one 12-column grid inside the content column: blocks start on the same column lines */
+@media (min-width:1101px){
+  .eh-sub{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
+  .eh-sub>.client{grid-column:1/5}
+  .eh-sub>.decision{grid-column:5/10}
+  .eh-sub>.full-cta{grid-column:10/13;justify-self:end}
+  .ov{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
+  .ov>:first-child{grid-column:1/8}
+  .ov>:nth-child(2){grid-column:8/13}
+  .honest{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important;padding-left:0!important;padding-right:0!important}
+  .honest>:first-child{grid-column:1/7}
+  .honest>:nth-child(2){grid-column:7/13}
+}
+@media (min-width:1101px){.nx2{grid-template-columns:minmax(0,calc((100% - 11 * var(--g)) / 12 * 7 + 6 * var(--g))) minmax(0,1fr)!important}}
